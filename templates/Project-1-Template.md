@@ -1,380 +1,340 @@
-# Project 1: Live SOC Alert Monitoring
-**Platform:** LetsDefend | **Duration:** 2-3 weeks | **Difficulty:** Beginner
+# Project 1: Local Home-Lab SOC Alert Monitoring & Triage
+
+> **Legal & Ethical Notice:** Generate simulated attack telemetry strictly inside your own isolated local home lab VMs. Never scan, probe, or trigger security alerts on networks or systems you do not own or have explicit written authorization to test.
 
 ---
 
 ## Project Overview
 
-Simulate real-world SOC Tier-1 analyst work by monitoring, triaging, and investigating security alerts in LetsDefend's simulated SOC environment. This project builds foundational skills in alert classification, log pivoting, and escalation decision-making.
+Build core Tier-1 SOC analyst investigation muscle inside a **100% free local home lab** — without relying on paid SaaS training subscriptions. Using local **Windows Event Logs + Sysmon**, **Linux authentication logs**, and an open-source or free SIEM (**Wazuh** or **Splunk Free**), you will generate safe benign test events, run structured alert triage, separate true positives from false positives, enrich indicators, and write escalation-ready incident case studies.
+
+This project builds the foundational investigation baseline for **Phase 2 (Cybersecurity & SOC Fundamentals)** and **Phase 3/4 (Logs & SIEM)** of the [2027 Job-Ready Roadmap](../2027-Job-Ready-Roadmap.md).
 
 ---
 
 ## Learning Objectives
 
-- Master the alert triage process (true positive, false positive, benign)
-- Learn to use SIEM-like interfaces for log correlation
-- Understand when to escalate vs. close alerts
-- Document investigation findings professionally
-- Build muscle memory for common attack patterns
+- Master the Tier-1 alert triage workflow (True Positive, False Positive, Benign Positive)
+- Inspect and correlate local Windows Security / Sysmon logs and Linux `/var/log/auth.log`
+- Query authentication, process-creation, and persistence events in a local SIEM (Wazuh or Splunk Free)
+- Enrich suspicious indicators (IPs, domains, file hashes) safely using VirusTotal, AbuseIPDB, and CyberChef
+- Map observed host/network activity to MITRE ATT&CK and write structured escalation reports
 
 ---
 
-## Tools & Technologies
+## Lab Environment & Free Tools ($0 / ₹0)
 
-- **Platform:** LetsDefend SOC Analyst path
-- **Simulated Tools:** SIEM dashboard, endpoint security console, email gateway
-- **Log Types:** Windows Event Logs, firewall logs, proxy logs, email headers
-- **Frameworks:** Cyber Kill Chain, MITRE ATT&CK (basic)
+Choose the option that matches your machine's RAM:
 
----
+| Lab Option | Hardware Fit | Local Components |
+|---|---|---|
+| **Full Home-Lab SIEM** *(Recommended)* | 16 GB+ RAM | VirtualBox/VMware · **Wazuh** (or **Splunk Free**) + 1 Windows 10 VM + 1 Ubuntu VM |
+| **Lightweight Single-VM / Host Lab** | 8 GB RAM | Single Windows VM (Event Viewer + Sysmon) **or** single Ubuntu VM + local Splunk Free / log files |
 
-## Step-by-Step Execution Plan
-
-### **Week 1: Setup & Initial Triage Sessions**
-
-#### Day 1-2: Platform Familiarization
-1. Create LetsDefend account (free tier)
-2. Complete the "SOC Analyst Learning Path" intro modules
-3. Review the alert dashboard interface
-4. Understand alert severity levels (Informational → Critical)
-
-#### Day 3-7: First 20 Alerts (Variety Pack)
-**Goal:** Work through 20 different alerts across multiple categories
-
-**For EACH alert, follow this workflow:**
-
-1. **Alert Review (2 min)**
-   - Read alert title, severity, source IP, destination IP, timestamp
-   - Note the alert type (e.g., "Suspicious PowerShell Execution", "Brute Force Attempt")
-
-2. **Initial Hypothesis (1 min)**
-   - Ask: "Is this consistent with known-good behavior?"
-   - Examples:
-     - Brute force from internal IP → likely compromised host
-     - PowerShell from admin workstation → might be legitimate sysadmin
-     - Download from sketchy domain → investigate further
-
-3. **Evidence Gathering (5-10 min)**
-   - Pivot into logs:
-     - **Endpoint logs:** Check process tree, parent process, command-line arguments
-     - **Network logs:** Examine connections, DNS queries, data transfer volumes
-     - **Email logs:** Analyze headers, attachments, links (for phishing alerts)
-   - Look for IOCs (Indicators of Compromise):
-     - Suspicious file hashes
-     - Known-bad IPs/domains (use VirusTotal, AbuseIPDB within platform)
-     - Unusual processes or registry modifications
-
-4. **Classification Decision (2 min)**
-   - **True Positive (Malicious):** Clear evidence of attack → escalate
-   - **False Positive (Misconfigured):** Legitimate activity flagged incorrectly → close with notes
-   - **Benign Positive:** Authorized security testing or known-safe behavior → close
-   
-5. **Documentation (3 min)**
-   - Fill out the investigation form:
-     - Summary of findings
-     - Evidence (screenshot references, log snippets)
-     - Recommended action (escalate, block IP, isolate host, close)
-   - Copy your notes to your local `triage-log.md` file (see template below)
-
-**Daily Target:** 2-3 alerts/day (Week 1)
+**Core Free Utilities:**
+- **Log & Endpoint Visibility:** Windows Event Viewer, Sysmon (with community config such as SwiftOnSecurity `sysmonconfig-export.xml`), PowerShell `Get-WinEvent`, Linux `journalctl` / `/var/log/auth.log`
+- **Local SIEM (Optional/Recommended):** Wazuh (all-in-one VM or container) or Splunk Free
+- **Enrichment & Decoding:** CyberChef (local or web), VirusTotal, AbuseIPDB, URLhaus
+- **Frameworks:** MITRE ATT&CK, Cyber Kill Chain, NIST SP 800-61
 
 ---
 
-### **Week 2: Pattern Recognition & Speed**
+## Competency-Based Execution Plan
 
-#### Day 8-14: Work 30 More Alerts (Total: 50)
-**Goal:** Increase speed and recognize common patterns
+> *Progress by **demonstrated skill**, not a fixed calendar. Move to the next milestone only after completing the practical verification checks.*
 
-**Focus areas:**
-- **Phishing alerts:** Learn to spot spoofed senders, malicious attachments, credential harvesting links
-- **Brute force:** Identify failed login patterns, differentiate between password spray vs. targeted brute force
-- **Malware execution:** Recognize suspicious process behavior (rundll32, regsvr32, PowerShell encodings)
+### Milestone 1: Local Telemetry Setup & Baseline
 
-**New challenge:** Aim for 4-5 alerts/day by end of Week 2
+#### 1.1 Enable High-Value Local Logs
+On your **Windows lab VM** (Administrator PowerShell):
+1. Verify Security auditing for Logon/Logoff, Process Creation, and Account Management is enabled (`auditpol /get /category:*`).
+2. Install **Sysmon** (`Sysmon64.exe -accepteula -i sysmonconfig.xml`) so you capture full command lines and parent-child process trees (Event ID `1`), network connections (Event ID `3`), and file creation (Event ID `11`).
+3. Verify events are recording:
+   ```powershell
+   Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624,4625,4688} -MaxEvents 10 |
+     Format-List TimeCreated, Id, Message
+   Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Sysmon/Operational'; Id=1} -MaxEvents 5 |
+     Format-List TimeCreated, Message
+   ```
 
-**Pattern Recognition Checklist:**
-- [ ] Can identify phishing emails in < 2 minutes
-- [ ] Recognize common malware families (Emotet, Cobalt Strike indicators)
-- [ ] Differentiate between user error and actual compromise
+On your **Ubuntu lab VM**:
+```bash
+sudo tail -n 20 /var/log/auth.log
+sudo journalctl -u ssh -n 20 --no-pager
+```
+
+*(If running Wazuh or Splunk Free locally, enroll this VM as an agent/forwarder so events stream into your local SIEM dashboard.)*
+
+#### 1.2 Document Your "Known-Good" Baseline
+Before investigating anomalies, write down what normal looks like on your lab VM:
+- Normal interactive logon types (`LogonType 2` interactive, `3` network, `10` RDP)
+- Normal background processes (`explorer.exe`, `svchost.exe`, browser updates)
+- Normal local admin usernames and scheduled tasks
 
 ---
 
-### **Week 3: Advanced Scenarios & Capstone**
+### Milestone 2: Safe Telemetry Generation & 5-Step Triage SOP
 
-#### Day 15-18: Multi-Stage Attack Investigation
-**Goal:** Investigate 2-3 complex, multi-alert incidents
+Generate **20+ realistic local alerts/events** across four SOC categories safely inside your isolated VM (then clean up every test artifact).
 
-LetsDefend provides linked alert chains (e.g., phishing email → malware download → C2 communication). Practice:
+#### Scenario A: Brute-Force vs. User Mistype (`Event ID 4625` / Linux `Failed password`)
+1. From a second lab VM (or localhost SSH test), deliberately fail 6–10 login attempts against a test account (`labuser`) — simulate one scenario as 2 typos followed by a successful `4624`, and another as 12 rapid failures within 60 seconds.
+2. Inspect in PowerShell / Linux / SIEM:
+   ```powershell
+   Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 15 |
+     Select-Object TimeCreated, Id, @{N='Summary';E={($_.Message -split "`n")[0]}}
+   ```
+   ```bash
+   sudo grep -i "Failed password" /var/log/auth.log | tail -n 15
+   ```
+   ```spl
+   # Equivalent local Splunk SPL starter query
+   index=windows EventCode=4625 | stats count by user, src_ip | where count > 5 | sort - count
+   ```
+3. **Triage distinction:** Compare the 2-typo event (Benign Positive / user error) vs. rapid automated failures (True Positive simulation requiring IP block & account lockout review).
 
-1. **Timeline reconstruction:**
-   - Map events chronologically
-   - Identify initial access → execution → persistence → exfiltration
-   
-2. **MITRE ATT&CK mapping:**
-   - Tag each stage with relevant tactics/techniques
-   - Example: Initial Access (T1566 Phishing) → Execution (T1059 PowerShell)
+#### Scenario B: Encoded PowerShell Execution (`Event ID 4688` / Sysmon `1`)
+1. Run a **harmless** encoded command on your Windows VM (`Write-Output 'SOC Lab Test'`):
+   ```powershell
+   powershell.exe -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAnAFMATwBDACAATABhAGIAIABUAGUAcwB0ACcA
+   ```
+2. Pivot into **Sysmon Event ID `1`** (or Security `4688`):
+   ```powershell
+   Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Sysmon/Operational'; Id=1} -MaxEvents 10 |
+     Where-Object { $_.Message -match 'EncodedCommand' } | Format-List TimeCreated, Message
+   ```
+3. Copy the Base64 string, decode it in **CyberChef** (`From Base64` → `Decode text: UTF-16LE`), and verify the parent process (`ParentImage`), user context, and whether it spawned any outbound network connections (Sysmon Event ID `3`).
 
-3. **Containment recommendations:**
-   - Block malicious IPs/domains at firewall
-   - Isolate affected endpoints
-   - Force password reset for compromised accounts
+#### Scenario C: Scheduled Task Persistence & Account Creation (`Event ID 4698` / `4720`)
+1. Create a benign test scheduled task and immediately inspect the audit log, then remove it:
+   ```powershell
+   schtasks /create /tn "SOCLabTestTask" /tr "cmd.exe /c echo test" /sc once /st 23:59
+   Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4698} -MaxEvents 5 | Format-List TimeCreated, Message
+   schtasks /delete /tn "SOCLabTestTask" /f
+   ```
+2. Practice verifying change context: was this scheduled task tied to a known maintenance task or created right after suspicious shell activity?
 
-#### Day 19-21: Documentation & Portfolio Prep
-1. **Select your top 3 investigations:**
-   - 1 phishing incident
-   - 1 malware/endpoint incident
-   - 1 brute force/network incident
+#### Scenario D: Local Phishing Header & IOC Inspection
+1. Export or create sanitized sample `.eml` header test files in your lab folder (using RFC 5737 documentation IPs like `203.0.113.x` and safe dummy/defanged domains like `example[.]com`).
+2. Inspect `From:`, `Return-Path:`, `Reply-To:`, `Received:` hops, and `Authentication-Results:` (`SPF`, `DKIM`, `DMARC`).
+3. Practice defanging IOCs (`hxxp://`, `[.]`) and checking how you would query indicators against VirusTotal, AbuseIPDB, and URLhaus.
 
-2. **Create detailed case write-ups** (use template below)
+#### Mandatory 5-Step Triage SOP (Apply to Every Alert)
+1. **Alert Review (2 min):** Title, timestamp, source IP/host, target user/asset, raw event ID.
+2. **Initial Hypothesis (1 min):** Ask *"Could this match expected admin/user behavior?"*
+3. **Evidence Pivot (5–10 min):** Correlate **Authentication** (`4624`/`4625`/`4740`) + **Process Tree** (`Sysmon 1` / `4688`) + **Network** (`Sysmon 3` / firewall/proxy) + **Threat Intel** enrichment.
+4. **Classification & Severity (2 min):**
+   - **True Positive (Malicious):** Confirmed unauthorized/malicious behavior → escalate & contain.
+   - **False Positive:** Benign activity misidentified due to overly broad rule → close & document tuning note.
+   - **Benign Positive:** Authorized admin test / lab simulation → close with verification reference.
+5. **Documentation (3 min):** Record every alert in `triage-log.md`.
 
-3. **Capture evidence:**
-   - Screenshots (REDACT sensitive data: real IPs, usernames, company names)
-   - Alert details, log snippets, investigation timeline
+---
 
-4. **Reflect on lessons learned:**
-   - What IOCs were most useful?
-   - What would you do differently?
-   - How did this improve your triage speed?
+### Milestone 3: Multi-Stage Attack Chain Reconstruction & Case Reports
+
+Link related local events into a complete kill-chain timeline rather than treating alerts in isolation:
+
+1. **Chronological Timeline:** Reconstruct `Initial Trigger` → `Execution (PowerShell/Shell)` → `Persistence (Scheduled Task/User)` → `Discovery/Outbound Attempt`.
+2. **MITRE ATT&CK Mapping:** Tag exact techniques (e.g., `T1110` Brute Force, `T1059.001` PowerShell, `T1053.005` Scheduled Task, `T1566` Phishing, `T1078` Valid Accounts).
+3. **Containment Recommendations:** Specify host isolation, credential reset, session/token revocation, scheduled task removal, and firewall/IOC blocking.
+4. **Top 3 Portfolio Case Write-Ups:** Produce polished, redacted case studies covering:
+   - 1 Brute-force / Account compromise triage
+   - 1 Suspicious encoded PowerShell + persistence investigation
+   - 1 Phishing `.eml` header & IOC investigation
 
 ---
 
 ## Evidence to Capture
 
-### Throughout the Project:
-- [ ] Screenshot of your alert dashboard showing completed investigations
-- [ ] 3 detailed case write-ups (see template)
-- [ ] Your `triage-log.md` with all 50+ alert summaries
-- [ ] List of common IOCs encountered (IP, domains, file hashes)
+### Portfolio Artifacts Checklist
+- [ ] Screenshot of local SIEM dashboard or Windows Event Viewer / Sysmon filtered query results (redacted)
+- [ ] `triage-log.md` containing **20+ documented local alert investigations** (mix of TP, FP, Benign Positive)
+- [ ] **3 complete Incident Case Write-Ups** (brute force, encoded PowerShell/persistence, phishing header analysis)
+- [ ] CyberChef Base64 decode proof + MITRE ATT&CK mapping table
+- [ ] IOC summary table (defanged domains, documentation/lab IPs, SHA256 hashes)
 
-### Sensitive Data Handling:
-**ALWAYS REDACT:**
-- Real company names (replace with "Company X")
-- Real IP addresses (use `192.0.2.x` or `10.x.x.x`)
-- Real usernames (use `user@example.com`)
-- Internal system names
+### Sensitive Data Handling
+**ALWAYS REDACT BEFORE PUBLISHING TO GITHUB:**
+- Real hostnames, usernames, or email addresses (replace with `lab-win10`, `analyst@example.com`)
+- Real public/home IPs (replace with RFC 5737 test ranges `192.0.2.x`, `198.51.100.x`, `203.0.113.x`, or private `192.168.56.x`)
+- Any API keys, passwords, or SIEM enrollment tokens
 
 ---
 
 ## Triage Log Template
 
-Create a file: `01-Live-SOC-Monitoring/triage-log.md`
+Save as `01-Local-SOC-Alert-Monitoring/triage-log.md`:
 
 ```markdown
-# SOC Alert Triage Log
+# Local SOC Alert Triage Log
 
 ## Alert #1
-**Date:** 2026-01-10  
-**Alert Title:** Brute Force Attempt Detected  
-**Severity:** High  
-**Source IP:** 203.0.113.45 (external)  
-**Target:** user@company.com  
+**Date:** 2027-01-10
+**Alert Title:** Multiple Failed SSH / Windows Logon Attempts (Event ID 4625)
+**Severity:** High
+**Source IP:** 192.168.56.30 (isolated lab attacker VM)
+**Target:** labuser@lab-win10
 
-**Hypothesis:** External attacker attempting credential stuffing  
+**Hypothesis:** Automated password-guessing attempt against lab host.
 
 **Evidence:**
-- 150 failed login attempts in 5 minutes
-- Source IP flagged on AbuseIPDB (malicious score: 85%)
-- No successful logins
+- 18 failed logon events (`EventCode=4625`, LogonType 3) within 45 seconds
+- Followed by 0 successful logons (`4624`)
+- No scheduled maintenance or authorized testing logged for source IP
 
-**Classification:** True Positive - Malicious  
-**Action Taken:** Blocked source IP, recommended MFA enforcement  
-**Time to Triage:** 8 minutes  
+**Classification:** True Positive (Simulated Attack)
+**MITRE ATT&CK:** T1110 (Brute Force)
+**Action Taken:** Documented escalation, verified account lockout status, recommended rate-limiting / MFA / firewall rule
+**Time to Triage:** 8 minutes
 
 ---
 
 ## Alert #2
-[Repeat for all alerts...]
+[Repeat for 20+ triaged local alerts...]
 ```
 
 ---
 
 ## Case Write-Up Template
 
-For your top 3 investigations, create detailed reports:
+For your top 3 investigations, create standalone incident reports:
 
 ```markdown
-# Case: Phishing Campaign Leading to Credential Compromise
+# Case: Encoded PowerShell Execution & Scheduled Task Persistence
 
 ## Executive Summary
-Investigated a sophisticated phishing email that bypassed email filters and led to credential harvesting for 3 user accounts. Attack was contained within 2 hours of initial detection.
+Investigated suspicious PowerShell execution using `-EncodedCommand` on `lab-win10`, followed by creation of an unauthorized scheduled task. Reconstructed the process tree from Sysmon telemetry, decoded the payload, confirmed scope was isolated to one endpoint, and verified complete remediation.
 
 ## Timeline
-- **09:15 AM:** Phishing email delivered to 15 users
-- **09:47 AM:** First user clicked malicious link
-- **10:02 AM:** Alert triggered - suspicious login from new geolocation
-- **10:15 AM:** Investigation started
-- **11:30 AM:** Containment complete
+- **10:12:04 UTC:** `cmd.exe` spawned `powershell.exe -EncodedCommand ...` (Sysmon Event ID 1)
+- **10:12:09 UTC:** Scheduled task `SOCLabTestTask` registered (`Security Event ID 4698`)
+- **10:14:30 UTC:** Local SIEM / Event Log triage initiated
+- **10:25:00 UTC:** Payload decoded, scope verified, persistence artifact removed
 
 ## Investigation Steps
-1. Analyzed email headers - identified spoofed sender domain
-2. Examined URL - fake Office 365 login page hosted on attacker infrastructure
-3. Reviewed proxy logs - confirmed 3 users submitted credentials
-4. Checked authentication logs - detected logins from attacker IP
-5. Traced attacker activity post-compromise - attempted mailbox access
+1. Queried Sysmon Event ID `1` and Security Event ID `4688` to inspect parent-child process chain (`explorer.exe` → `cmd.exe` → `powershell.exe`).
+2. Extracted Base64 payload and decoded UTF-16LE text in CyberChef.
+3. Checked Security Event ID `4698` for newly created scheduled tasks within +/- 5 minutes.
+4. Inspected Sysmon Event ID `3` for unexpected outbound network connections.
+5. Correlated authentication logs (`4624`/`4625`) to verify whether lateral movement or privilege abuse occurred.
 
-## Indicators of Compromise (IOCs)
+## Indicators & Artifacts
 | Type | Value | Description |
 |------|-------|-------------|
-| Domain | secure-office365-login[.]com | Fake login page |
-| IP Address | 185.220.101.X | Attacker infrastructure |
-| File Hash | a3f2e1... | Malicious attachment (if applicable) |
+| Process | `powershell.exe -NoProfile -EncodedCommand ...` | Obfuscated command execution |
+| Persistence | `SOCLabTestTask` | Scheduled task created immediately after shell launch |
+| Source Host | `lab-win10` (`192.168.56.12`) | Affected isolated lab endpoint |
 
 ## MITRE ATT&CK Mapping
-- **T1566.002:** Phishing - Spearphishing Link
-- **T1078:** Valid Accounts (compromised credentials)
-- **T1114:** Email Collection (attempted)
+- **T1059.001:** Command and Scripting Interpreter: PowerShell
+- **T1027:** Obfuscated Files or Information (Base64 encoded command)
+- **T1053.005:** Scheduled Task/Job: Scheduled Task
 
-## Containment Actions
-- Blocked malicious domain at web proxy
-- Reset passwords for 3 affected accounts
-- Enabled MFA enforcement
-- Quarantined remaining phishing emails
+## Containment & Remediation
+- Terminated unauthorized child process if active
+- Deleted persistence task (`schtasks /delete /tn "SOCLabTestTask" /f`)
+- Verified no secondary user accounts (`4720`) or outbound C2 sockets remained
 
-## Lessons Learned
-- Email filters missed this due to new domain registration
-- User security awareness training needed
-- Faster detection possible with behavioral analytics
-
-## Recommendations
-1. Implement DMARC/SPF/DKIM enforcement
-2. Deploy URL sandboxing for links
-3. Conduct phishing simulation exercises
+## Lessons Learned & Detection Tuning
+- Alerting on `-EncodedCommand` combined with `4698` scheduled task creation within a 5-minute window produces high-confidence behavioral detection with low false positives.
 ```
 
 ---
 
 ## Resume Bullets
 
-Copy these and customize with your specific metrics:
+Copy and customize with your exact verified lab metrics:
 
-### Version 1: Focused on Volume & Triage
-> **SOC Analyst Simulation - LetsDefend Platform**  
-> - Monitored and triaged **150+ security alerts** across phishing, malware, and brute-force categories, achieving 92% accurate classification rate (true/false positives)  
-> - Investigated multi-stage attack scenarios including initial access, lateral movement, and data exfiltration using SIEM log correlation and EDR telemetry  
-> - Documented incident findings with MITRE ATT&CK mappings and actionable containment recommendations, reducing average triage time from 15 to 6 minutes
+### Version 1: Hands-On Alert Triage & Log Analysis
+> **Local SOC Alert Monitoring & Triage Home Lab**  
+> - Built a local SOC monitoring lab using Windows Security Event Logs, Sysmon telemetry, Linux `auth.log`, and local SIEM queries (Wazuh/Splunk Free) to triage 20+ simulated brute-force, PowerShell, persistence, and phishing alerts  
+> - Reconstructed multi-stage attack timelines across authentication (`4624`/`4625`), process-creation (`4688`/Sysmon `1`), and scheduled task (`4698`) logs, decoding obfuscated payloads with CyberChef and mapping behaviors to MITRE ATT&CK  
+> - Authored structured escalation reports and a standardized 5-step triage SOP separating true positives from benign administrative activity  
 
-### Version 2: Focused on Specific Skills
-> **Live SOC Monitoring & Incident Triage**  
-> - Performed Tier-1 SOC analyst duties in simulated environment, analyzing Windows Event Logs, firewall logs, and email headers to identify indicators of compromise (IOCs)  
-> - Escalated 12 true-positive incidents with detailed evidence packages including timeline reconstruction, affected assets, and remediation steps  
-> - Leveraged threat intelligence platforms (VirusTotal, AbuseIPDB) to validate malicious infrastructure and correlate IOCs across multiple alerts
+### Version 2: Endpoint & SIEM Investigation Focus
+> **Tier-1 SOC Investigation & Incident Documentation Project**  
+> - Investigated host-level security incidents using PowerShell `Get-WinEvent`, Sysmon parent-child process correlation, and email header analysis (`SPF`/`DKIM`/`DMARC`)  
+> - Enriched suspicious indicators via VirusTotal and AbuseIPDB while documenting root cause, blast radius, and containment actions in repeatable incident reports  
 
-### Version 3: Results-Oriented
-> **Security Operations Monitoring Project**  
-> - Detected and investigated **8 successful phishing attempts** and **5 malware infections** in a realistic SOC environment, documenting full incident lifecycle from detection to containment  
-> - Achieved 85% reduction in false-positive alert noise through refined triage criteria and pattern recognition across 150+ security events  
-> - Created standardized investigation playbooks for common attack types, improving team efficiency and consistency in alert handling
-
-**Pick 2-3 bullets** that best match the job description you're applying to.
+### Version 3: Operations & Tuning Mindset
+> **Security Operations Triage & False-Positive Analysis Lab**  
+> - Evaluated authentication, PowerShell, and persistence telemetry against documented system baselines to reduce false-positive escalations across simulated alert queues  
+> - Identified behavioral correlation opportunities (encoded PowerShell paired with scheduled task creation) to improve detection precision and triage consistency  
 
 ---
 
 ## Interview Talking Points
 
-### Question: "Tell me about a time you investigated a security incident."
+### Question: "Walk me through how you investigate a suspicious PowerShell alert."
 
 **STAR Method Answer:**
 
 **Situation:**  
-"During my SOC analyst training on LetsDefend, I was working through the alert queue and encountered a high-severity alert for suspicious PowerShell execution on a user workstation."
+"In my local SOC home lab, I monitored Windows Security and Sysmon logs for suspicious command-line activity and flagged an execution of `powershell.exe` using the `-EncodedCommand` parameter."
 
 **Task:**  
-"My job was to determine if this was malicious activity or a false positive, and if malicious, identify the scope and recommend containment actions."
+"My goal was to verify whether the command was benign administrative automation or unauthorized malicious execution, check for persistence or network activity, and document containment steps."
 
 **Action:**  
-"I started by examining the alert details - I saw an encoded PowerShell command with the `-EncodedCommand` flag, which is often used by attackers to obfuscate malicious scripts. I pivoted into the endpoint logs to check the parent process and found it was spawned by Microsoft Word, which is a red flag for a malicious macro.
-
-I then decoded the Base64 PowerShell command and discovered it was downloading a payload from an external IP. I checked that IP against threat intelligence feeds and confirmed it was associated with Emotet malware campaigns.
-
-Next, I reviewed network logs and found the host had successfully downloaded the payload and established a C2 connection. I documented the full timeline, mapped it to MITRE ATT&CK techniques (T1059.001 for PowerShell, T1071 for C2), and compiled a list of IOCs."
+"First, I inspected Sysmon Event ID `1` and Security Event ID `4688` to examine the full command line, user context, and parent process (`ParentImage`). Next, I decoded the UTF-16LE Base64 payload in CyberChef to determine exact intent. I then pivoted across a +/- 10-minute window into Sysmon Event ID `3` for outbound network connections, Security Event ID `4698` for scheduled task creation, and `4624`/`4625` for suspicious logons, mapping each finding to MITRE ATT&CK (`T1059.001`, `T1027`, `T1053.005`)."
 
 **Result:**  
-"I classified it as a true positive - active malware infection - and recommended immediate endpoint isolation, blocking the C2 IP at the firewall, and scanning other hosts for the same file hash. This investigation took me about 12 minutes and reinforced my understanding of how macros are weaponized and the importance of checking parent processes."
+"By combining parent-process context, payload decoding, and persistence correlation rather than guessing from the alert title alone, I confirmed the full execution chain, documented cleanup steps, and wrote an incident report with a detection-tuning note."
 
 ---
 
 ### Question: "How do you prioritize alerts in a busy SOC?"
 
-**Strong Answer:**
-"I use a combination of severity, context, and business impact:
-
-1. **Severity first:** Critical and high alerts get immediate attention, but I don't blindly trust the initial classification
-2. **Context matters:** A failed login from a known VPN country might be low priority, but 50 failed logins in 2 minutes is high priority regardless of source
-3. **Asset criticality:** Alerts involving domain controllers, payment systems, or executive accounts jump to the top
-4. **Kill chain stage:** An alert showing data exfiltration (later stage) is more urgent than initial reconnaissance
-
-In my LetsDefend training, I learned to quickly scan for these factors in the first 30 seconds of opening an alert, which helped me work through 150+ alerts efficiently while catching all the critical ones."
+**Strong Answer:**  
+"I combine initial severity with **context, asset criticality, and kill-chain stage**:
+1. **Verify vs. trust blindly:** Check whether the alert shows genuine malicious behavior or a noisy signature.
+2. **Context & correlation:** Two failed logons (`4625`) followed by a normal interactive logon (`4624`) is usually a user mistype; 20 rapid `4625` events from an unfamiliar IP or `4688` encoded PowerShell spawning from Office/Word jumps immediately in priority.
+3. **Asset criticality:** Domain controllers, identity servers, and privileged accounts take precedence over isolated test hosts.
+4. **Kill-chain progression:** Active execution, credential access, or lateral movement outranks initial low-level reconnaissance."
 
 ---
 
-### Question: "What's the difference between a true positive and false positive? How do you decide?"
+### Question: "How do you distinguish a true positive from a false positive or benign positive?"
 
-**Strong Answer:**
-"A **true positive** is when an alert correctly identifies actual malicious or unauthorized activity. A **false positive** is when legitimate activity triggers an alert due to overly broad detection rules or misconfiguration.
-
-To decide, I follow a checklist:
-1. **Verify the behavior:** Is the activity actually malicious or just unusual?
-2. **Check context:** User role, time of day, known maintenance windows
-3. **Correlate with other data:** Single suspicious event vs. pattern of IOCs
-4. **Validate IOCs:** Check file hashes, IPs, domains against threat intel
-
-For example, I investigated an alert for 'mass file deletion' that initially looked like ransomware. After checking, I found it was a developer cleaning up test files during business hours on their assigned dev server - context made it a clear false positive. I documented this as a tuning opportunity for the detection rule to exclude that specific server or require additional indicators before alerting."
+**Strong Answer:**  
+"A **true positive** confirms unauthorized or malicious activity; a **false positive** fires on completely normal behavior due to an overly broad rule; and a **benign positive** reflects authorized activity (such as a scheduled admin script or authorized security test) that legitimately matched the rule condition. I validate by checking parent-child process trees, user identity/role, change-ticket or baseline history, and external threat intelligence before closing or escalating."
 
 ---
 
 ## Skills Developed Checklist
 
-By completing this project, you will demonstrate:
-
 **Technical Skills:**
-- [ ] Alert triage and classification
-- [ ] Log analysis (Windows Event, network, email)
-- [ ] SIEM navigation and log correlation
-- [ ] IOC identification and validation
-- [ ] Threat intelligence platform usage
-- [ ] Incident documentation and reporting
+- [ ] Windows Security Event IDs (`4624`, `4625`, `4688`, `4698`, `4720`, `4740`) & Sysmon (`1`, `3`, `11`)
+- [ ] Linux authentication log inspection (`/var/log/auth.log`, `journalctl`)
+- [ ] PowerShell `Get-WinEvent` & basic local SIEM log pivoting (Wazuh / Splunk Free)
+- [ ] Base64 decoding with CyberChef & IOC defanging/enrichment
+- [ ] Email header triage (`SPF`, `DKIM`, `DMARC`, `Received` hops)
+- [ ] Incident timeline reconstruction & structured report writing
 
 **Frameworks & Methodologies:**
-- [ ] Cyber Kill Chain
-- [ ] MITRE ATT&CK Framework (basic tactics/techniques)
-- [ ] Incident response phases (detection, analysis, containment)
-
-**Soft Skills:**
-- [ ] Time management under alert load
-- [ ] Decision-making under uncertainty
-- [ ] Technical writing (reports, escalations)
-- [ ] Pattern recognition and critical thinking
+- [ ] 5-step alert triage SOP (TP / FP / Benign Positive classification)
+- [ ] MITRE ATT&CK technique mapping
+- [ ] Cyber Kill Chain & NIST SP 800-61 incident handling lifecycle
 
 ---
 
 ## Common Mistakes to Avoid
 
-1. **Rushing through alerts:** Speed matters, but accuracy is critical - don't skip evidence gathering
-2. **Not documenting:** If you don't write it down, it didn't happen - maintain your triage log diligently
-3. **Ignoring context:** A suspicious event might be authorized - always check business context
-4. **Analysis paralysis:** Set a time limit (10-15 min for standard alerts) and make a decision
-5. **Forgetting to redact:** Never include real sensitive data in portfolio screenshots
+1. **Jumping to conclusions from the alert title alone:** Always inspect the raw event, parent process, and surrounding +/- 5–10 minute window.
+2. **Skipping a baseline:** Without knowing normal processes and logon types on your lab VM, everything looks suspicious.
+3. **Leaving test artifacts behind:** Clean up any benign test scheduled tasks, test accounts, or scripts after capturing evidence.
+4. **Publishing unredacted logs or real IPs:** Always sanitize usernames, hostnames, and external IPs before pushing write-ups to GitHub.
+5. **Overlooking benign positives:** Learn to distinguish authorized admin scripts from attacks rather than classifying everything as a binary TP/FP.
 
 ---
 
 ## Next Steps
 
-After completing this project:
-
-1. **Move to Project 2:** Phishing Email Analysis (deeper dive into email threats)
-2. **Optional enhancement:** Redo 10 of your earliest alerts to compare your initial approach vs. your improved skills
-3. **Portfolio prep:** Clean up your top 3 case write-ups for GitHub/LinkedIn
-4. **Resume update:** Add 2-3 bullets from the templates above
-5. **Skill gap analysis:** Identify areas for improvement (e.g., "I struggle with Windows forensics" → prioritize that in next project)
+1. **Deepen Email Forensics:** Move to [`Project-2-Template.md`](Project-2-Template.md) for dedicated phishing & BEC header/payload investigations.
+2. **Scale Local SIEM & NIDS:** Combine this triage workflow with [`Project-3-Template.md`](Project-3-Template.md) (SIEM Incident Response) and [`Project-20-Template.md`](Project-20-Template.md) (Suricata IDS + Wazuh Monitoring).
+3. **Add Velociraptor Endpoint Hunting:** Try [`Project-19-Template.md`](Project-19-Template.md) to query live processes and sockets across Windows and Linux endpoints.
 
 ---
 
-**Total Time Investment:** 20-30 hours over 3 weeks  
-**Portfolio Artifacts:** 3 case studies, 150-alert triage log, 10+ screenshots  
-**Job-Ready Skills:** Alert triage, log analysis, incident documentation
-
----
-
-**Questions or issues? Review the LetsDefend community forums or refine your approach based on lessons learned.**
-
-**Ready for more? Open `Project-2-Template.md` next!**
+[⬅️ Back to Main Roadmap](../README.md) • [🎯 2027 Master Curriculum](../2027-Job-Ready-Roadmap.md) • [📄 MIT License](../LICENSE)

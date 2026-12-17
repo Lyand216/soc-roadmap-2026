@@ -1,3 +1,5 @@
+> 📌 **2027 Legacy Notice:** This 2026 automation-first roadmap is preserved as reference. For the updated **India & Global 2027 Job-Ready Roadmap** (10 Phases, 600 hours, SPL + KQL + Wazuh, AI SOC & 20-template mapping), see [**2027-Job-Ready-Roadmap.md**](2027-Job-Ready-Roadmap.md) and [**README.md**](README.md).
+
 # 2026 SOC Analyst Roadmap: The Automation-First Defender
 
 ---
@@ -87,7 +89,7 @@ Cloud expertise is no longer optional—it's **mandatory foundational knowledge*
 3. **Least privilege enforcement:** No standing admin access
 4. **Behavioral analytics:** Detect anomalies invisible to signature-based tools
 
-**Impact:** Properly implemented Zero Trust reduces breach impact by 95%.
+**Impact:** Properly implemented Zero Trust significantly reduces lateral movement and breach blast radius.
 
 ---
 
@@ -137,17 +139,17 @@ Example workflow with **Exaforce Exabots**:
 
 Your existing **Projects 1-6** built **foundational SOC skills**. Now add these **automation-first projects** to reach 2026 readiness.
 
-### **Phase 1: Foundation (Weeks 1-12)** ✅ Already Covered
-- Project 1: Live SOC Monitoring
-- Project 2: Phishing Analysis
-- Project 3: Incident Response (SIEM)
+### **Phase 1: Foundation (Competency Baseline)** ✅ Already Covered
+- Project 1: Local Home-Lab SOC Alert Monitoring
+- Project 2: Local Phishing Email & BEC Forensics
+- Project 3: Local SIEM & EDR Incident Response
 
 **Outcome:** Manual investigation skills, SIEM proficiency, incident handling
 
 ---
 
-### **Phase 2: Advanced Detection (Weeks 13-20)** ✅ Already Covered
-- Project 4: Ransomware Forensics
+### **Phase 2: Advanced Detection (Core Forensics & Hunting)** ✅ Already Covered
+- Project 4: Local Ransomware & Memory/PCAP Forensics
 - Project 5: Threat Hunting
 - Project 6: Detection Engineering
 
@@ -183,11 +185,12 @@ Your existing **Projects 1-6** built **foundational SOC skills**. Now add these 
 **Resume bullet:**
 > *"Architected automated phishing response system using open-source SOAR (Shuffle), reducing mean time to contain (MTTC) from 45 minutes to 3 minutes through autonomous IOC enrichment, case creation, and endpoint isolation workflows"*
 
-**See:** `templates/Project-7-Template.md` (to be created)
+**See:** [`templates/Project-7-Template.md`](templates/Project-7-Template.md)
 
 ---
 
-#### **Project 8: Serverless Security Guardrails (Cloud-Native)**
+#### **Project 8: Serverless Security Guardrails (Original 2026 Draft) → Implemented as Automated TIP**
+> 📌 **Archive Alignment Note:** The original 2026 draft below outlined AWS Lambda / Azure Functions serverless guardrails, whereas the implemented [`templates/Project-8-Template.md`](templates/Project-8-Template.md) is **Automated Threat Intelligence Platform (TIP)** (`MISP + OpenCTI + Cortex + Python ML`). For cloud security investigations (AWS IAM/CloudTrail & Azure Sentinel/Entra ID), see [`templates/Project-12-Template.md`](templates/Project-12-Template.md).
 **Platform:** AWS Lambda / Azure Functions  
 **Duration:** 2 weeks  
 **Difficulty:** Intermediate-Advanced
@@ -219,9 +222,9 @@ Your existing **Projects 1-6** built **foundational SOC skills**. Now add these 
 - Cloud-native logging
 
 **Resume bullet:**
-> *"Secured serverless application architecture across 15 AWS Lambda functions, implementing role-per-function IAM policies, runtime secret retrieval from AWS Secrets Manager, and AI-driven anomaly detection reducing unauthorized function invocations by 100%"*
+> *"Secured serverless application architecture across 15 AWS Lambda functions, implementing role-per-function IAM policies, runtime secret retrieval from AWS Secrets Manager, and anomaly alerting for unauthorized function invocations"*
 
-**See:** `templates/Project-8-Template.md` (to be created)
+**See implemented Project 8 (TIP):** [`templates/Project-8-Template.md`](templates/Project-8-Template.md) · **See Cloud Lab:** [`templates/Project-12-Template.md`](templates/Project-12-Template.md)
 
 ---
 
@@ -326,7 +329,7 @@ Your existing **Projects 1-6** built **foundational SOC skills**. Now add these 
 - Implement AD hardening (gMSA, Credential Guard, tiered admin)
 
 **Resume bullet:**
-> *"Architected AD attack simulation lab executing 6 identity-based attacks with 100% detection coverage via custom Sigma rules, reducing identity attack surface by 85% through BloodHound-driven remediation and tiered administration model"*
+> *"Architected AD attack simulation lab executing 6 identity-based attacks with custom Sigma rules in SIEM, significantly reducing identity attack paths through BloodHound-driven remediation and tiered administration"*
 
 **See:** `templates/Project-11-Template.md`
 
@@ -346,7 +349,7 @@ Your existing **Projects 1-6** built **foundational SOC skills**. Now add these 
 - Run Prowler security assessments across both clouds
 
 **Resume bullet:**
-> *"Led multi-cloud security investigations across AWS and Azure, detecting 100% of simulated cloud attacks including IAM privilege escalation and Entra ID compromise, and reducing cloud misconfiguration exposure by 90% through automated posture assessment"*
+> *"Led multi-cloud security investigations across AWS and Azure detecting simulated IAM privilege escalation and Entra ID compromise, reducing cloud misconfiguration exposure through automated posture assessment"*
 
 **See:** `templates/Project-12-Template.md`
 
@@ -386,9 +389,11 @@ Your existing **Projects 1-6** built **foundational SOC skills**. Now add these 
 - Output: IOC extraction (50+), YARA rule writing (5+), malware family identification
 
 **Resume bullet:**
-> *"Analyzed 10+ malware samples extracting 50+ actionable IOCs and authoring 5 YARA rules with 95% detection rate, enabling same-day threat detection before vendor signatures — reducing detection gap from 48 hours to 0"*
+> *"Analyzed 10+ malware samples extracting 50+ actionable IOCs and authoring 5 custom YARA rules, accelerating same-day threat detection ahead of standard vendor signatures"*
 
-**See:** `templates/Project-14-Template.md`
+**See:** [`templates/Project-14-Template.md`](templates/Project-14-Template.md)
+
+> 📌 **Additional Projects (15–20):** Projects 15–18 (**n8n AI Security Automation**) and Projects 19–20 (**Velociraptor Threat Hunting** & **Suricata IDS + Wazuh**) were added after this 2026 document — see [`README.md`](README.md) and [`2027-Job-Ready-Roadmap.md`](2027-Job-Ready-Roadmap.md).
 
 ---
 
@@ -396,12 +401,12 @@ Your existing **Projects 1-6** built **foundational SOC skills**. Now add these 
 
 ### New AI-Focused SANS/GIAC Certifications
 
-| Certification | Course | Focus Area | Launch |
-|--------------|--------|------------|--------|
-| **Offensive AI Specialist** | SEC535 | Red team automation, securing AI under attack | 2025 |
-| **GenAI/LLM App Security** | SEC545 | LLM security, prompt injection defense | 2025 |
-| **GIAC Machine Learning Engineer** | SEC595 | Applied ML for cybersecurity | 2024 |
-| **AI SOC Orchestrator** | SEC598 | Automating security operations with AI | 2026 |
+| Certification | Course | Focus Area | Associated GIAC Cert |
+|--------------|--------|------------|----------------------|
+| **Offensive AI - Attack Tools & Techniques** | SEC535 | Red team automation, adversarial AI | GOAA |
+| **GenAI and LLM Application Security** | SEC545 | LLM/RAG security, prompt injection defense | GAIPS |
+| **Applied Data Science and AI/ML for Cybersecurity** | SEC595 | Applied ML for threat/anomaly detection | GMLE |
+| **AI and Security Automation for Red, Blue, and Purple Teams** | SEC598 | LLM/agentic security automation across SOC & Red/Blue/Purple | GASAE |
 
 ### Cloud Certifications (Mandatory)
 - ☁️ **AWS Certified Security - Specialty**
@@ -495,7 +500,7 @@ Junior Analyst (AI-Supervised) ↔ Tier 4 Orchestrator (Agent Architect)
 
 **2026 Metrics (Resilience-Focused):**
 - ✅ **MTTC (Mean Time to Contain):** From detection to full containment (target: <5 min for automated threats)
-- ✅ **Agent Autonomy Rate:** % of alerts resolved without human intervention (target: 90%+)
+- ✅ **Human-Governed Automation Rate:** % of routine triage/enrichment automated while enforcing human approval for destructive containment actions
 - ✅ **Business Continuity:** Uptime maintained during active attack
 - ✅ **False Positive Reduction:** Improvement in signal-to-noise ratio from AI tuning
 - ✅ **Identity Hygiene Score:** % of accounts with JIT access, MFA, least privilege
@@ -529,9 +534,9 @@ Junior Analyst (AI-Supervised) ↔ Tier 4 Orchestrator (Agent Architect)
    - Follow Project 7 template
    - Build your first autonomous response workflow
 
-3. ✅ **Create AWS Free Tier account**
-   - Deploy your first Lambda function
-   - Practice Project 8 serverless security
+3. ✅ **Build Automated Threat Intel or Cloud Lab**
+   - Practice Threat Intel automation in [`templates/Project-8-Template.md`](templates/Project-8-Template.md)
+   - Create an AWS Free Tier / Azure Free Trial account for cloud forensics in [`templates/Project-12-Template.md`](templates/Project-12-Template.md)
 
 4. ✅ **Experiment with AI agents** (ChatGPT, Claude)
    - Use Jupyter notebook integration
@@ -539,7 +544,7 @@ Junior Analyst (AI-Supervised) ↔ Tier 4 Orchestrator (Agent Architect)
 
 ### 3-Month Goal
 - [ ] Automation portfolio: 2-3 SOAR playbooks deployed
-- [ ] Cloud security: 1 serverless project showcasing IAM + secrets management
+- [ ] Threat intel / cloud security: 1 TIP or cloud IAM investigation documented
 - [ ] AI collaboration: 1 threat hunt using AI-assisted analysis
 - [ ] Resume: Updated with "automation-first" bullets
 

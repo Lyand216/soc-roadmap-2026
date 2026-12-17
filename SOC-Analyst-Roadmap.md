@@ -1,3 +1,5 @@
+> 📌 **2027 Update:** Looking for the latest India & Global 10-Phase (600-hour) AI-powered SOC roadmap? See [**2027-Job-Ready-Roadmap.md**](2027-Job-Ready-Roadmap.md) and [**README.md**](README.md). This document preserves the original 6-project foundational track (Projects 1–6).
+
 # SOC Analyst Project Roadmap
 ## Beginner to Intermediate Level | Target: SOC Analyst Role
 
@@ -5,31 +7,31 @@
 
 ## Overview
 
-This roadmap contains **6 portfolio-ready projects** designed to build core SOC analyst skills using LetsDefend, TryHackMe, and CyberDefenders platforms. Each project maps directly to skills demanded in SOC job descriptions.
+This roadmap contains **6 foundational portfolio projects** designed to build core SOC analyst skills primarily inside a **free local Home Lab** (Windows Event Logs/Sysmon, Wazuh/Splunk Free, `.eml` forensics, Volatility 3, Wireshark), with optional guided TryHackMe rooms in Project 5. Each project maps directly to skills demanded in SOC job descriptions.
 
-**Estimated Timeline:** 8-12 weeks (8-15 hours/week)
+**Progression:** Competency-based milestones (typical pace: ~8–12 weeks at 10–15 hours/week)
 
 ---
 
 ## Project Progression
 
-### **Phase 1: Foundations (Weeks 1-3)**
-Build core alert triage and log analysis skills.
+### **Stage 1: Foundations (Core Triage & Phishing)**
+Build core alert triage, log analysis, and email forensics skills locally.
 
-- **Project 1:** Live SOC Alert Monitoring (LetsDefend)
-- **Project 2:** Phishing Email Analysis Lab (CyberDefenders)
+- **Project 1:** [Local Home-Lab SOC Alert Monitoring & Triage](templates/Project-1-Template.md) (Home Lab — Windows/Linux Logs, Wazuh / Splunk Free)
+- **Project 2:** [Local Phishing Email & BEC Forensics Lab](templates/Project-2-Template.md) (Home Lab — `.eml` Headers, `olevba`, CyberChef)
 
-### **Phase 2: Incident Investigation (Weeks 4-7)**
-Develop incident response and SIEM/EDR investigation capabilities.
+### **Stage 2: Incident Investigation & Forensics**
+Develop SIEM/EDR incident response and memory/PCAP forensic capabilities.
 
-- **Project 3:** SOC Analyst Simulation - Incident Response (TryHackMe)
-- **Project 4:** Ransomware Kill Chain Investigation (CyberDefenders)
+- **Project 3:** [Local Home-Lab SIEM & EDR Incident Response](templates/Project-3-Template.md) (Home Lab — Splunk Free / Wazuh + Sysmon, SPL & KQL)
+- **Project 4:** [Local Home-Lab Ransomware & Memory/PCAP Forensics](templates/Project-4-Template.md) (Home Lab — Volatility 3, Wireshark, `.evtx`)
 
-### **Phase 3: Intermediate Detection & Hunting (Weeks 8-12)**
-Advanced threat hunting, detection rule creation, and purple team exercises.
+### **Stage 3: Threat Hunting & Detection Engineering**
+Proactive threat hunting and detection rule creation.
 
-- **Project 5:** Threat Hunting with Splunk/ELK (TryHackMe)
-- **Project 6:** Detection Engineering - Writing SIEM Rules (Home Lab + Platform Combo)
+- **Project 5:** [Threat Hunting with SIEM](templates/Project-5-Template.md) (TryHackMe + Optional Home Lab)
+- **Project 6:** [Detection Engineering - Writing SIEM Rules](templates/Project-6-Template.md) (Home Lab + Elastic/Splunk Free)
 
 ---
 
@@ -51,10 +53,10 @@ Advanced threat hunting, detection rule creation, and purple team exercises.
 Organize your projects in this directory structure:
 
 ```
-soc project/
+soc-roadmap/
 ├── SOC-Analyst-Roadmap.md (this file)
 ├── projects/
-│   ├── 01-Live-SOC-Monitoring/
+│   ├── 01-Local-SOC-Alert-Monitoring/
 │   │   ├── README.md
 │   │   ├── screenshots/ (redacted)
 │   │   ├── triage-log.md
@@ -62,7 +64,7 @@ soc project/
 │   ├── 02-Phishing-Analysis/
 │   │   ├── README.md
 │   │   ├── evidence/
-│   │   ├── ioc-list.csv
+│   │   ├── iocs.csv
 │   │   └── analysis-report.md
 │   ├── 03-Incident-Response-Sim/
 │   ├── 04-Ransomware-Investigation/
@@ -71,7 +73,7 @@ soc project/
 └── templates/
     ├── Project-1-Template.md
     ├── Project-2-Template.md
-    └── ... (all 6 templates)
+    └── ... (20 templates total — see README.md)
 ```
 
 ---
@@ -79,8 +81,8 @@ soc project/
 ## Next Steps
 
 1. **Review each project template** in the `templates/` folder
-2. **Start with Project 1** - Live SOC Monitoring on LetsDefend
-3. **Document as you go** - capture screenshots, notes, and findings
+2. **Start with Project 1** — Local Home-Lab SOC Alert Monitoring (`templates/Project-1-Template.md`)
+3. **Document as you go** — capture redacted screenshots, queries, and findings
 4. **Build your portfolio** - complete 2-3 projects before applying to jobs
 5. **Refine resume bullets** using the provided templates
 
@@ -102,10 +104,9 @@ soc project/
 
 ## Platform Access Requirements
 
-- **LetsDefend:** Free tier sufficient for Project 1 (upgrade recommended for more scenarios)
-- **TryHackMe:** Subscription recommended for Projects 3 & 5 (free rooms available)
-- **CyberDefenders:** Free account for Projects 2 & 4
-- **Home Lab:** Optional for Project 6 (can use free SIEM trials: Splunk, Elastic)
+- **Projects 1–4 & 6 (100% Free Local Home Lab):** Windows Event Viewer + Sysmon, Ubuntu VM, Wazuh, Splunk Free, `oletools`, Volatility 3, and Wireshark (`$0 / ₹0`)
+- **Project 5:** TryHackMe (free rooms available; optional subscription) or local Splunk Free / Elastic Stack
+- **Optional Extra Practice:** LetsDefend and CyberDefenders free tiers for additional browser-based challenges
 
 ---
 

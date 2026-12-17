@@ -1,285 +1,151 @@
-# 🚀 Quick Start Guide - SOC Analyst Projects
+# 🚀 Quick Start Guide — SOC Analyst 2027 (India & Global)
 
-Welcome to your comprehensive SOC analyst training roadmap! This guide will help you get started immediately.
+Welcome to the **SOC Analyst 2027 — Job-Ready Roadmap** quick-start guide! Whether you are preparing for Indian MSSPs/IT services/GCCs or global SOC/MDR teams, this guide gets you executing in 30 minutes without skipping fundamentals.
 
 ---
 
 ## 📋 What You Have
 
-You now have **6 complete project templates** covering every aspect of SOC analyst work:
-
-| Project | Platform | Focus Area | Difficulty | Time |
-|---------|----------|------------|------------|------|
-| **Project 1** | LetsDefend | Alert Triage & Monitoring | Beginner | 2-3 weeks |
-| **Project 2** | CyberDefenders | Phishing Analysis | Beginner-Int | 1-2 weeks |
-| **Project 3** | TryHackMe | Incident Response (SIEM/EDR) | Intermediate | 2-3 weeks |
-| **Project 4** | CyberDefenders | Ransomware Forensics | Int-Advanced | 2 weeks |
-| **Project 5** | TryHackMe | Threat Hunting | Int-Advanced | 2-3 weeks |
-| **Project 6** | Home Lab | Detection Engineering | Advanced | 2-3 weeks |
-
-**Total Timeline:** 3-5 months (10-15 hours/week commitment)
+1. **Master 2027 Curriculum:** [`2027-Job-Ready-Roadmap.md`](2027-Job-Ready-Roadmap.md) — 10 Technical Phases + Capstone (**600 hours** total, ~6.9 months at 20 hrs/week), 10-project portfolio tracker, India & Global hiring benchmarks, and 16 job-readiness competencies.
+2. **20 Step-by-Step Templates:** [`templates/`](templates/) — Day-by-day labs, commands, redacted evidence rules, 3 resume bullet versions, and STAR interview answers mapped directly to the 2027 phases.
+3. **Training Split (Recommended):** **50% Practical Labs** · **30% Technical Theory** · **15% Portfolio Projects** · **5% Interview Practice**.
 
 ---
 
-## 🎯 Your Next Actions (Choose Your Path)
+## 🎯 Choose Your Competency Track
 
-### Path A: "I need a job ASAP" (8-10 weeks)
-**Goal:** Minimum viable portfolio for job applications
+> *We follow **competency-based milestones**, not a rigid 30-day calendar. Start applying once you can independently handle common L1 investigations.*
 
-**Do These Projects:**
-1. ✅ Project 1: Live SOC Monitoring (LetsDefend) - 3 weeks
-2. ✅ Project 2: Phishing Analysis (CyberDefenders) - 2 weeks
-3. ✅ Project 3: Incident Response (TryHackMe) - 3 weeks
+### Path A: "L1 Job-Ready Core" (~14–16 weeks at 20 hrs/week)
+**Goal:** Entry-level SOC Analyst L1 / Junior Cybersecurity Analyst / MDR Analyst (India & Global)
 
-**Portfolio Output:**
-- 9+ case studies/reports
-- 300+ processed security alerts
-- 3-5 resume bullets per project
-- Interview talking points for all core SOC skills
-
-**Job Application Readiness:** After Week 8
-- **Roles:** SOC Analyst Tier-1, Security Analyst (entry), MDR Analyst
-- **Advantage:** You'll have more hands-on projects than 90% of candidates
+- **Focus Phases:** Phases 1–6 (Networking, SOC Fundamentals, Windows/Linux/AD, Splunk & Sentinel, EDR/Network, Threat Intel & IR)
+- **Templates to Execute:**
+  1. ✅ [Project 1: Local Home-Lab SOC Monitoring](templates/Project-1-Template.md) (Home Lab — Windows/Linux logs + Wazuh/Splunk Free)
+  2. ✅ [Project 2: Local Phishing & BEC Forensics](templates/Project-2-Template.md) (Home Lab — `.eml` headers, `SPF`/`DKIM`/`DMARC`, `olevba`, IOCs)
+  3. ✅ [Project 3: Local SIEM & EDR Incident Response](templates/Project-3-Template.md) (Home Lab — Splunk Free/Wazuh + Sysmon, SPL/KQL & MITRE ATT&CK)
+  4. ✅ [Project 11: AD Attack & Defense Lab](templates/Project-11-Template.md) *(Recommended core scenarios for Windows/AD compromise)*
+- **Outcome:** 3–5 documented case studies, strong SPL/KQL basics, Windows Event ID mastery (`4624`, `4625`, `4688`, `4720`, `4740`, `4768`, `1102`), ready for L1 applications.
 
 ---
 
-### Path B: "I want to be a strong candidate" (12-16 weeks)
-**Goal:** Comprehensive portfolio for competitive roles
+### Path B: "Complete SOC Professional" (~20–24 weeks at 20 hrs/week)
+**Goal:** SOC Analyst L1.5 / L2, Incident Response Analyst, Detection Analyst
 
-**Do These Projects:**
-1-4 (all from Path A, plus)
-4. ✅ Project 4: Ransomware Forensics - 2 weeks
-5. ✅ Project 5: Threat Hunting - 3 weeks
-
-**Portfolio Output:**
-- 15+ detailed investigations
-- Advanced SIEM queries
-- Forensic analysis reports
-- 10-12 resume bullets total
-
-**Job Application Readiness:** After Week 16
-- **Roles:** SOC Analyst Tier-2, Incident Response Analyst, Detection Analyst
-- **Advantage:** You're in the top 5% of analyst candidates
+- **Focus Phases:** Phases 1–8 (adds Cloud Security Operations + Threat Hunting & Detection Engineering)
+- **Templates to Execute:** All from Path A + [Project 4 (Ransomware Forensics)](templates/Project-4-Template.md), [Project 5 (Threat Hunting)](templates/Project-5-Template.md), [Project 6 (Sigma Detection Engineering)](templates/Project-6-Template.md), [Project 12 (Cloud Security — AWS/Azure)](templates/Project-12-Template.md), [Project 19 (Velociraptor Threat Hunting Lab)](templates/Project-19-Template.md), [Project 20 (Suricata IDS + Wazuh Monitoring)](templates/Project-20-Template.md)
+- **Outcome:** Cloud identity forensics (Entra ID / CloudTrail), GitHub Sigma detection rule repo (10 documented rules), deep PCAP/endpoint investigations.
 
 ---
 
-### Path C: "I want to become a detection engineer" (Full 20 weeks)
-**Goal:** Specialized detection engineering focus
+### Path C: "AI-Powered SOC Specialist" (~30 weeks / Full 600 hours at 20 hrs/week)
+**Goal:** AI-Powered SOC Analyst, Security Automation Engineer, Detection Engineer
 
-**Do ALL 6 Projects, emphasizing Project 6**
-
-**Portfolio Output:**
-- Complete SOC skillset
-- GitHub detection repository
-- Open-source contributions
-- Published rules (Sigma HQ)
-
-**Job Application Readiness:** After Week 20
-- **Roles:** Detection Engineer, SIEM Engineer, Threat Detection Specialist
-- **Advantage:** Rare combination of operator + engineer skills
+- **Focus Phases:** All **10 Phases** + **Capstone & Interview Prep** (600 hours total)
+- **Templates to Execute:** Core Path B + [Project 7 (SOAR Automation)](templates/Project-7-Template.md), [Project 9 (AI-Assisted Threat Hunting)](templates/Project-9-Template.md), [Project 16 (AI Incident Response Pipeline)](templates/Project-16-Template.md), [Project 18 (Micro-SOAR Enrichment)](templates/Project-18-Template.md)
+- **Outcome:** All **10/10 Portfolio Projects**, Python IOC enrichment + n8n/Shuffle SOAR workflows, human-in-the-loop AI SOC copilot, and 16/16 job-readiness competencies.
 
 ---
 
-## 📅 Week 1 Action Plan (Get Started NOW)
+## 📅 Week 1 Action Plan (Start Today)
 
-### Day 1: Platform Setup (2 hours)
-- [ ] Create **LetsDefend** account (free tier): https://letsdefend.io
-- [ ] Create **TryHackMe** account (free): https://tryhackme.com
-- [ ] Create **CyberDefenders** account (free): https://cyberdefenders.org
-- [ ] Set up workspace folders:
-  ```
-  soc project/
-  ├── projects/
-  │   ├── 01-Live-SOC-Monitoring/
-  │   └── (you'll create others as you go)
-  └── templates/ (already created ✅)
+### Day 1: Accounts & Workspace Setup (2 hours)
+- [ ] Read [`2027-Job-Ready-Roadmap.md`](2027-Job-Ready-Roadmap.md) Sections 1–3
+- [ ] Create free learning accounts (Projects 1–4 run 100% locally without paid accounts; external platforms below are optional or for free KQL/SPL study):
+  - **Microsoft Learn (SC-200 KQL Path — 100% Free):** https://learn.microsoft.com/en-us/training/paths/sc-200-utilize-kql-for-azure-sentinel/
+  - **Splunk Education (Free courses + Splunk Free):** https://www.splunk.com/en_us/training.html
+  - **TryHackMe *(Optional / Project 5)*:** https://tryhackme.com/
+  - **LetsDefend *(Optional browser practice)*:** https://letsdefend.io/
+  - **CyberDefenders *(Optional browser practice)*:** https://cyberdefenders.org/
+- [ ] Set up your portfolio folder structure:
+  ```text
+  soc-portfolio-2027/
+  ├── 01-home-lab/
+  ├── 02-network-traffic-investigation/
+  ├── 03-windows-account-compromise/
+  └── ... (all 10 portfolio projects)
   ```
 
-### Day 2-3: Start Project 1 Prep (4 hours)
-- [ ] Open `templates/Project-1-Template.md`
-- [ ] Read **all** of "Step-by-Step Execution Plan"
-- [ ] Complete LetsDefend onboarding tutorials
-- [ ] Understand alert dashboard interface
-- [ ] Create your first `triage-log.md` file
+### Day 2–4: Phase 1 Packet & OS Baseline (6–8 hours)
+- [ ] Install **Wireshark** and **Nmap** (or use TryHackMe browser labs if on 8 GB RAM)
+- [ ] Capture and inspect DNS, TCP 3-way handshake, and HTTP traffic
+- [ ] Complete Phase 1 Mastery Test: explain step-by-step what happens at the network level when visiting a website and identify the packets
 
-### Day 4-7: First 10 Alerts (6-8 hours)
-- [ ] Work through 10 alerts on LetsDefend
-- [ ] Document each one in `triage-log.md` (use template from Project 1)
-- [ ] Take screenshots (REDACTED)
-- [ ] Reflect: What patterns are you seeing?
-
-**By End of Week 1:** You'll have triaged 10 alerts and started building real SOC skills!
+### Day 5–7: Phase 2 First 20 Alerts (6–8 hours)
+- [ ] Open [`templates/Project-1-Template.md`](templates/Project-1-Template.md)
+- [ ] Triage and classify your first **20 simulated local security alerts** inside your Home Lab (Windows Event Logs/Sysmon, Linux `auth.log`, Wazuh/Splunk Free — TP vs. FP, severity, escalation rationale)
+- [ ] Save **redacted** screenshots and write investigation notes in `triage-log.md`
 
 ---
 
-## 🛠️ Tools & Resources You'll Need
+## 🛠️ Platforms, Hardware & Budget Options (India & Global)
 
-### Free Platform Accounts (Required)
-- **LetsDefend** (free tier gives ~20 alerts/month - enough for Project 1)
-- **TryHackMe** (free tier works, but subscription recommended for premium rooms: $10/month)
-- **CyberDefenders** (completely free, unlimited challenges)
+### Free / Zero-Cost Stack ($0 / ₹0)
+- **Learning & Labs:** Microsoft Learn (`$0`), CyberDefenders (`$0` free tier), LetsDefend (`$0` starter tier), TryHackMe (`$0` free rooms), Splunk Education (`$0` foundational courses)
+- **Home Lab SIEM:** **Wazuh** (open-source), **Splunk Free** (local lab), **Microsoft Sentinel** (Azure free trial / sandbox)
+- **Networking & Endpoint Tools:** Wireshark, Nmap, Sysmon, Process Explorer, Autoruns, CyberChef, VirusTotal / AbuseIPDB / URLhaus free APIs
 
-### Optional (Enhances Projects 5 & 6)
-- **GitHub Account** (free) - for publishing detection rules
-- **Splunk Free** (download from splunk.com) - 15GB/day limit, sufficient for home lab
-- **Elastic Stack** (free, open-source) - alternative to Splunk
+### Optional Paid Upgrades (Only If Budget Fits)
+- **TryHackMe Premium:** Helpful for structured SOC Level 1 & SIEM rooms
+- **Certifications (Priority Order):** CompTIA Security+ → BTL1 → Microsoft SC-200 → *(optional later: Splunk Power User, CySA+, HTB CDSA)*
 
-**Total Cost:** $0 - $30/month (only if you subscribe to TryHackMe premium)
-
----
-
-## 📝 Templates Available in Each Project
-
-Every project template includes:
-
-✅ **Step-by-Step Execution Plan** (day-by-day breakdown)  
-✅ **Evidence Capture Guidelines** (what screenshots/artifacts to save)  
-✅ **3 Resume Bullet Versions** (technical, results-oriented, skills-focused)  
-✅ **Interview Talking Points** (STAR method answers)  
-✅ **Report/Documentation Templates** (copy-paste and customize)  
-✅ **Skills Developed Checklist** (track your growth)  
+### Hardware Reality Check
+- **Recommended:** 16 GB RAM min (32 GB preferred), 150–250 GB free SSD, 4–8 CPU cores, VirtualBox/VMware, Windows + Ubuntu + Wazuh
+- **8 GB RAM Machine:** Projects 1–4 run locally on 8 GB RAM (one lightweight VM at a time, Windows Event Viewer/Sysmon, local `.eml`/`.evtx` files); optionally supplement with browser-based labs (TryHackMe, LetsDefend, CyberDefenders, cloud trials) — do not let hardware stop you from starting.
 
 ---
 
-## 🎓 How to Use the Templates
+## 📈 Progress Tracker Template
 
-1. **Read the FULL template** before starting (don't skip!)
-2. **Follow day-by-day plans** - they're designed to prevent overwhelm
-3. **Document as you go** - don't wait until the end to write reports
-4. **Customize** - templates are starting points, add your own insights
-5. **Capture evidence** - screenshot everything (redacted), you'll thank yourself later
-
----
-
-## 📈 Tracking Your Progress
-
-Create a simple tracker (spreadsheet or markdown):
+Copy this into your personal notes to track Phases 1–10 and Portfolio 0/10:
 
 ```markdown
-# SOC Project Progress Tracker
+# SOC Analyst 2027 Progress Tracker
 
-## Project 1: Live SOC Monitoring
-- [x] Week 1: Platform setup + first 20 alerts
-- [ ] Week 2: Speed improvement + pattern recognition (20 more alerts)
-- [ ] Week 3: Complex investigations + portfolio prep
-- **Status:** In Progress (Week 1, Day 5)
-- **Evidence Collected:** 15 alert screenshots, triage log started
-- **Next Milestone:** Complete 40 alerts total by end of Week 2
+## Curriculum Phases (600 Hours Target)
+- [ ] Phase 1: IT & Networking Foundations (60h)
+- [ ] Phase 2: Cybersecurity & SOC Fundamentals (35h)
+- [ ] Phase 3: Windows, Linux & Identity Security (55h)
+- [ ] Phase 4: SIEM & Log Investigation — SPL & KQL (80h)
+- [ ] Phase 5: Endpoint & Network Detection (55h)
+- [ ] Phase 6: Threat Intel & Incident Response (60h)
+- [ ] Phase 7: Cloud Security Operations — Entra ID & AWS (45h)
+- [ ] Phase 8: Threat Hunting & Detection Engineering — Sigma/YARA (45h)
+- [ ] Phase 9: Python & SOC Automation — SOAR/n8n/Shuffle (45h)
+- [ ] Phase 10: AI-Powered SOC & AI Security (55h)
+- [ ] Stage 11: Capstone & Interview Preparation (65h)
 
-## Project 2: Phishing Analysis
-- [ ] Not started yet
-- **Planned Start Date:** [After completing Project 1]
-
-[Repeat for all projects]
+## Portfolio Projects (0/10)
+- [ ] 1. Enterprise SOC home lab
+- [ ] 2. Network traffic investigation
+- [ ] 3. Windows account compromise investigation
+- [ ] 4. Splunk detection dashboard
+- [ ] 5. Phishing email investigation
+- [ ] 6. Endpoint malware alert investigation
+- [ ] 7. Cloud identity incident investigation
+- [ ] 8. Sigma detection rule repository
+- [ ] 9. Python IOC enrichment and SOAR workflow
+- [ ] 10. AI-powered SOC copilot
 ```
 
 ---
 
-## 💼 Resume Preparation
+## 🚨 Common Mistakes to Avoid (2027 Edition)
 
-### As You Complete Each Project:
-
-1. **Copy 2-3 resume bullets** from the template
-2. **Customize with YOUR metrics:**
-   - Bad: "Monitored security alerts"
-   - Good: "Monitored and triaged 150+ security alerts..."
-   
-3. **Save** in a `resume-bullets.md` file
-4. **After 3 projects:** Update your actual resume and LinkedIn
-
-**Pro Tip:** Don't wait until you finish all 6 projects to start applying. After completing Projects 1-3, you're ready for entry-level SOC roles!
+1. ❌ **Skipping fundamentals to rush into AI** → AI tools fail when you cannot verify TCP/IP, DNS, Windows Event IDs, or SPL/KQL yourself.
+2. ❌ **Watching videos without labs** → Follow the **50% practical labs** allocation.
+3. ❌ **Publishing unredacted data** → Never upload real organizational logs, API keys, passwords, or PII to GitHub.
+4. ❌ **Collecting random certifications** → Build the portfolio first; prioritize high-ROI certs (`Security+`, `BTL1`, `SC-200`) based on budget and target market.
+5. ❌ **Waiting for 100% completion before applying** → Apply as soon as you can pass L1 triage/investigation scenarios cleanly.
 
 ---
 
-## 🚨 Common Beginner Mistakes to Avoid
+## ✅ Minimum Viable Portfolio for L1 Applications
 
-1. ❌ **Trying to do everything at once** → Focus on ONE project at a time
-2. ❌ **Skipping documentation** → Future you will regret not taking notes
-3. ❌ **Not redacting screenshots** → NEVER share real company data
-4. ❌ **Perfectionism** → Done is better than perfect; iterate as you learn
-5. ❌ **Waiting to feel "ready"** → Start now, learn as you go
+Before applying to **SOC Analyst L1 / Junior Cybersecurity Analyst / MDR Analyst** roles:
+- ✅ Solid Phase 1–6 command (networking, Windows/Linux logs, SPL/KQL basics, phishing & endpoint triage)
+- ✅ 3–5 detailed GitHub project write-ups (redacted screenshots, queries, MITRE ATT&CK mapping, findings)
+- ✅ Updated resume with metric-driven SOC bullets & LinkedIn profile
+- ✅ Ability to pass the core L1 items in the [16-Competency Checklist](2027-Job-Ready-Roadmap.md#9-when-will-you-actually-be-job-ready-16-competencies)
 
----
-
-## 🤝 Getting Help
-
-### When You're Stuck:
-
-1. **Re-read the relevant template section** (seriously, 80% of answers are there)
-2. **Platform communities:**
-   - LetsDefend Discord
-   - TryHackMe forums
-   - CyberDefenders Discord
-3. **Google the specific error/concept** (e.g., "What is SPF in email headers?")
-4. **LinkedIn SOC analyst groups** - connect with others doing similar projects
-
----
-
-## ✅ Minimum Viable Portfolio (MVP)
-
-**To start applying for SOC Analyst Tier-1 roles, you need:**
-
-- ✅ 3-5 detailed case studies (from Projects 1-3)
-- ✅ Updated resume with 6-9 SOC-focused bullets
-- ✅ LinkedIn profile mentioning these projects
-- ✅ Basic GitHub repo or Notion page showcasing work (optional but recommended)
-
-**You do NOT need:**
-- ❌ All 6 projects completed (nice to have, but not required for entry roles)
-- ❌ Certifications (Security+, CEH - helpful but not mandatory if you have strong projects)
-- ❌ Prior cybersecurity job experience (these projects ARE your experience)
-
----
-
-## 🎯 Success Metrics
-
-### How to Know You're Making Progress:
-
-**After Project 1:**
-- You can explain the SOC alert triage process in an interview ✅
-- You recognize common attack patterns (brute force, phishing, malware) ✅
-- You've documented 50+ alerts with analysis ✅
-
-**After Project 3:**
-- You're comfortable writing SIEM queries (SPL or KQL) ✅
-- You can reconstruct attack timelines from logs ✅
-- You understand MITRE ATT&CK framework ✅
-
-**After Project 6:**
-- You've published detection rules on GitHub ✅
-- You can design a detection rule from scratch ✅
-- You understand detection engineering principles ✅
-
----
-
-## 🏁 Your First Step
-
-**Right now, do this:**
-
-1. Open `templates/Project-1-Template.md`
-2. Read the "Project Overview" and "Learning Objectives"
-3. Create LetsDefend account
-4. Block out 10 hours THIS WEEK on your calendar for SOC project work
-5. Start Day 1 tasks
-
-**Remember:** Every expert SOC analyst started exactly where you are now. The difference between them and someone who never makes it? They took the first step.
-
----
-
-## 📞 Need Clarification?
-
-If you have questions about:
-- Which project to start with → Start with Project 1 (LetsDefend)
-- How much time to invest → Minimum 8-10 hours/week for meaningful progress
-- When to start applying → After completing Projects 1-3 (Week 8-10)
-- Which platform to prioritize → LetsDefend first (easiest onboarding)
-
----
-
-**You've got comprehensive templates, a clear roadmap, and everything you need to succeed.**
-
-**The only question left is: When do you start?**
-
-**Recommendation: TODAY. Open Project 1. Create your LetsDefend account. Start alert #1.**
-
-**Good luck, future SOC Analyst! 🔒🎯**
+**Ready? Open [`2027-Job-Ready-Roadmap.md`](2027-Job-Ready-Roadmap.md) and start Phase 1 + [`templates/Project-1-Template.md`](templates/Project-1-Template.md) today!**
